@@ -1,0 +1,50 @@
+$root = "E:\论文\fMRI_paper"  # 改成你的项目路径
+
+$folders = @(
+    "00_project",
+    "01_literature\papers",
+    "01_literature\search_results",
+    "01_literature\reading_notes",
+    "02_baselines\repositories",
+    "02_baselines\reproduction_cards",
+    "03_code\src",
+    "03_code\configs",
+    "03_code\tests",
+    "03_code\environment",
+    "04_experiments\runs",
+    "04_experiments\logs",
+    "04_experiments\checkpoints",
+    "04_experiments\raw_results",
+    "04_experiments\failed_runs",
+    "05_analysis\cleaned_results",
+    "05_analysis\statistics",
+    "05_analysis\ablations",
+    "05_analysis\error_analysis",
+    "06_figures\source_data",
+    "06_figures\scripts",
+    "06_figures\references",
+    "06_figures\exports",
+    "07_manuscript\draft",
+    "07_manuscript\final",
+    "08_reviews\self_review",
+    "08_reviews\ai_review",
+    "08_reviews\human_review",
+    "09_submission\package",
+    "10_handoff",
+    "10_handoff\SESSION_SUMMARIES"
+)
+
+New-Item -ItemType Directory -Path $root -Force | Out-Null
+
+foreach ($folder in $folders) {
+    $path = Join-Path $root $folder
+    New-Item -ItemType Directory -Path $path -Force | Out-Null
+
+    # Git 不跟踪空目录，因此为空目录建立占位文件。
+    $placeholder = Join-Path $path ".gitkeep"
+    if (-not (Get-ChildItem -LiteralPath $path -Force -ErrorAction SilentlyContinue)) {
+        New-Item -ItemType File -Path $placeholder -Force | Out-Null
+    }
+}
+
+Write-Host "项目目录已建立：$root" -ForegroundColor Green

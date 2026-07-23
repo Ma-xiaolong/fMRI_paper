@@ -1,0 +1,86 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+secrets*
+.codex/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# R / MATLAB / Jupyter
+.Rhistory
+.RData
+*.asv
+.ipynb_checkpoints/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs, temporary files and generated caches
+*.log
+*.tmp
+*.temp
+*.bak
+04_experiments/logs/*
+!04_experiments/logs/.gitkeep
+04_experiments/checkpoints/*
+!04_experiments/checkpoints/.gitkeep
+04_experiments/failed_runs/*
+!04_experiments/failed_runs/.gitkeep
+
+# fMRI / neuroimaging raw or identifiable data
+data/
+raw_data/
+private_data/
+participants.tsv
+participants.json
+*.nii
+*.nii.gz
+*.dcm
+*.dicom
+*.bval
+*.bvec
+*.mgz
+*.mgh
+*.trk
+
+# Large model and binary artifacts
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.h5
+*.hdf5
+*.joblib
+*.pkl
+*.pickle
+
+# Generated outputs (keep README/.gitkeep placeholders)
+04_experiments/raw_results/*
+!04_experiments/raw_results/.gitkeep
+04_experiments/runs/*
+!04_experiments/runs/.gitkeep
+05_analysis/cleaned_results/*
+!05_analysis/cleaned_results/.gitkeep
+06_figures/exports/*
+!06_figures/exports/.gitkeep
+09_submission/package/*
+!09_submission/package/.gitkeep
+
